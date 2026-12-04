@@ -120,7 +120,9 @@ func BuildSkillContent(agentID string) string {
 	var sb strings.Builder
 	if HasReferenceFile(agentID) {
 		sb.WriteString("---\nname: astrix\n")
-		sb.WriteString("description: Navigate and inspect code across indexed projects using Astrix MCP (AST-based symbol lookup, implementations, grep, structured file queries). Use when exploring, debugging or refactoring code.\n---\n\n")
+		sb.WriteString("description: >\n")
+		sb.WriteString("  Mandatory AST-based code navigation and symbol lookup via Astrix MCP. MUST be invoked whenever the user asks to find symbols, trace implementations, inspect dependencies, debug, or refactor code. Do NOT run raw grep, find, or broad file reads before invoking this skill.\n")
+		sb.WriteString("---\n\n")
 	}
 	sb.WriteString(md(skillBody))
 	if !HasReferenceFile(agentID) {

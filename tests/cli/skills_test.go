@@ -45,7 +45,8 @@ func TestSkills_AllStandardAgentsGenerateSkillFolderAndReferences(t *testing.T) 
 			contentBytes, err := os.ReadFile(fullSkillPath)
 			require.NoError(t, err)
 			content := string(contentBytes)
-			assert.True(t, strings.HasPrefix(content, "---\nname: astrix\ndescription: "), "SKILL.md de %s deve conter frontmatter YAML padrão Agent Skills", agent)
+			expectedFrontmatter := "---\nname: astrix\ndescription: >\n  Mandatory AST-based code navigation and symbol lookup via Astrix MCP. MUST be invoked whenever the user asks to find symbols, trace implementations, inspect dependencies, debug, or refactor code. Do NOT run raw grep, find, or broad file reads before invoking this skill.\n---\n\n"
+			assert.True(t, strings.HasPrefix(content, expectedFrontmatter), "SKILL.md de %s deve conter frontmatter YAML padrão Agent Skills", agent)
 			assert.NotContains(t, content, "## Tool combination workflows", "SKILL.md de %s deve usar references/workflows.md separado", agent)
 
 			refPath := filepath.Join(filepath.Dir(fullSkillPath), "references", "workflows.md")
